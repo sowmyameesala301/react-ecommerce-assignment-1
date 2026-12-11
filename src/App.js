@@ -1,23 +1,33 @@
-import logo from './logo.svg';
-import './App.css';
+
+import { useState } from "react";
+import Navbar from "./components/Navbar";
+import ProductCard from "./components/ProductCard";
+import products from "./data/products";
+import "./App.css";
 
 function App() {
+  const [cartCount, setCartCount] = useState(0);
+
+  const addToCart = (product) => {
+    setCartCount((count) => count + 1);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Navbar cartCount={cartCount} />
+
+      <h1>Welcome to MyStore</h1>
+      <h2>Our Products</h2>
+
+      <div className="product-container">
+        {products.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            addToCart={addToCart}
+          />
+        ))}
+      </div>
     </div>
   );
 }

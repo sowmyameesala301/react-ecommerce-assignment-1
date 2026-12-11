@@ -6,7 +6,7 @@ const products = [
     price: 59999,
     category: "Mobiles",
     image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600",
-    description: "Apple iPhone 15 with advanced camera system, Dynamic Island, powerful performance, beautiful display and long-lasting battery. Perfect for photography, gaming and everyday use."
+    description: "Apple iPhone 15 with advanced camera system, Dynamic Island, powerful performance and beautiful display."
   },
   {
     id: 2,
@@ -14,7 +14,7 @@ const products = [
     price: 49999,
     category: "Mobiles",
     image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600",
-    description: "Samsung Galaxy smartphone with premium display, excellent camera quality, fast processor and modern design. Enjoy smooth performance and entertainment."
+    description: "Samsung Galaxy S24 with premium display, excellent camera quality and fast processor."
   },
   {
     id: 3,
@@ -22,7 +22,7 @@ const products = [
     price: 55000,
     category: "Electronics",
     image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600",
-    description: "HP laptop suitable for students and professionals. Great for programming, office work, online classes and entertainment."
+    description: "HP laptop suitable for students, programming, office work and entertainment."
   },
   {
     id: 4,
@@ -30,7 +30,7 @@ const products = [
     price: 2999,
     category: "Accessories",
     image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",
-    description: "Sony headphones with comfortable ear cushions, clear sound quality and powerful bass. Enjoy music, movies and calls."
+    description: "Sony headphones with comfortable cushions, clear sound and powerful bass."
   },
   {
     id: 5,
@@ -38,7 +38,7 @@ const products = [
     price: 3999,
     category: "Accessories",
     image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",
-    description: "Modern smart watch with fitness tracking, activity monitoring, notifications and stylish design for everyday use."
+    description: "Modern smart watch with fitness tracking, activity monitoring and notifications."
   }
 ];
 

@@ -12,15 +12,14 @@ import "./App.css";
 import Navbar from "./components/Navbar";
 import Products from "./pages/Products";
 import ProductDetails from "./pages/ProductDetails";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 function App() {
-
   const [cart, setCart] = useState([]);
 
-  // Add product to cart
   const addToCart = (product, quantity = 1) => {
     setCart((prev) => {
-
       const existing = prev.find(
         (item) => item.product.id === product.id
       );
@@ -40,40 +39,35 @@ function App() {
     });
   };
 
-  // Increase or decrease quantity
-  const updateQuantity = (id, change) => {
-    setCart((prev) =>
-      prev
-        .map((item) =>
-          item.product.id === id
-            ? {
-                ...item,
-                quantity: Math.max(1, item.quantity + change)
-              }
-            : item
-        )
-    );
-  };
+  const cartCount = cart.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
 
-  // Remove product
+  const grandTotal = cart.reduce(
+    (total, item) =>
+      total + item.product.price * item.quantity,
+    0
+  );
+
   const removeFromCart = (id) => {
     setCart((prev) =>
       prev.filter((item) => item.product.id !== id)
     );
   };
 
-  // Cart count
-  const cartCount = cart.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
-
-  // Grand total
-  const grandTotal = cart.reduce(
-    (total, item) =>
-      total + item.product.price * item.quantity,
-    0
-  );
+  const updateQuantity = (id, change) => {
+    setCart((prev) =>
+      prev.map((item) =>
+        item.product.id === id
+          ? {
+              ...item,
+              quantity: Math.max(1, item.quantity + change)
+            }
+          : item
+      )
+    );
+  };
 
   return (
     <BrowserRouter>
@@ -100,6 +94,16 @@ function App() {
         />
 
         <Route
+          path="/login"
+          element={<Login />}
+        />
+
+        <Route
+          path="/register"
+          element={<Register />}
+        />
+
+        <Route
           path="/cart"
           element={
             <div className="cart-container">
@@ -107,20 +111,15 @@ function App() {
               <h1>Shopping Cart</h1>
 
               {cart.length === 0 ? (
-
-                <div>
+                <>
                   <h2>Your Cart is Empty!</h2>
-
                   <Link to="/products">
                     Continue Shopping
                   </Link>
-                </div>
-
+                </>
               ) : (
-
                 <>
                   {cart.map((item) => (
-
                     <div
                       className="cart-item"
                       key={item.product.id}
@@ -138,7 +137,8 @@ function App() {
                         <p>{item.product.description}</p>
 
                         <h3>
-                          Price: ₹{item.product.price.toLocaleString("en-IN")}
+                          Price: ₹
+                          {item.product.price.toLocaleString("en-IN")}
                         </h3>
 
                         <div className="quantity-selector">
@@ -179,9 +179,7 @@ function App() {
                         </button>
 
                       </div>
-
                     </div>
-
                   ))}
 
                   <div className="cart-total">
@@ -197,7 +195,6 @@ function App() {
 
                   </div>
                 </>
-
               )}
 
             </div>

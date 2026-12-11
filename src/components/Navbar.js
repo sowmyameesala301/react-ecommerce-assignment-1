@@ -6,7 +6,7 @@ function Navbar({ cartCount }) {
   return (
     <nav className="navbar">
       <Link to="/" className="logo">
-        My E-Commerce
+        MyStore 🛍️
       </Link>
 
       <div className="nav-links">
